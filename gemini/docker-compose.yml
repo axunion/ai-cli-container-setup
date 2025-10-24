@@ -1,0 +1,11 @@
+services:
+  gemini:
+    build: .
+    image: local/gemini-cli:latest
+    container_name: gemini-cli
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+      - ./.gemini:/root/.gemini
+    stdin_open: true
+    tty: true
