@@ -6,10 +6,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Gemini CLI
-RUN npm install -g @google/gemini-cli
+RUN npm add -g @google/gemini-cli@latest
 
-# Create directories for authentication and configuration
-RUN mkdir -p /root/.gemini /workspace
+# Create workspace and auth dir
+RUN mkdir -p /home/node/.gemini /workspace \
+    && chown -R node:node /home/node/.gemini /workspace
+
 WORKDIR /workspace
 
-CMD [ "bash" ]
+# Drop privileges
+USER node
+
+CMD ["bash"]
