@@ -6,6 +6,6 @@ services:
     working_dir: /workspace
     volumes:
       - ./:/workspace
-      - ./.gemini:/node/.gemini
+      - ./.gemini:/home/node/.gemini
     stdin_open: true
     tty: true

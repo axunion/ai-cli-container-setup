@@ -10,11 +10,10 @@ RUN npm add -g @google/gemini-cli@latest
 
 # Create workspace and auth dir
 RUN mkdir -p /home/node/.gemini /workspace \
-    && chown -R node:node /home/node/.gemini /workspace
+    && chown -R node:node /home/node/.gemini /workspace \
+    && chmod 700 /home/node/.gemini
 
 WORKDIR /workspace
-
-# Drop privileges
 USER node
 
 CMD ["bash"]
