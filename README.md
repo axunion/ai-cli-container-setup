@@ -1,18 +1,18 @@
 # AI CLI Container Setup
 
-A Docker-based setup for running AI CLI tools in isolated containers.
+Docker-based environments for running AI CLI tools in isolated containers.
 
-## Features
+## Available Tools
 
-- Pre-configured Docker environments for AI CLI tools
-- Volume mounting for persistent authentication and workspace
-- Easy-to-use Docker Compose configuration
+### Claude Code
 
-## Available Containers
+Anthropic's Claude Code CLI tool in a containerized environment.
+
+**Location:** `claude/`
 
 ### Gemini CLI
 
-A containerized environment for Google's Gemini CLI tool.
+Google's Gemini CLI tool in a containerized environment.
 
 **Location:** `gemini/`
 
@@ -22,6 +22,28 @@ A containerized environment for Google's Gemini CLI tool.
 - Docker Compose
 
 ## Usage
+
+### Claude Code
+
+1. Navigate to the claude directory:
+   ```bash
+   cd claude
+   ```
+
+2. Build the container (first time only):
+   ```bash
+   docker compose build
+   ```
+
+3. Run the container:
+   ```bash
+   docker compose run --rm claude
+   ```
+
+4. Use the Claude Code CLI inside the container:
+   ```bash
+   claude
+   ```
 
 ### Gemini CLI
 
@@ -35,24 +57,12 @@ A containerized environment for Google's Gemini CLI tool.
    docker compose build
    ```
 
-3. Run the container when needed:
+3. Run the container:
    ```bash
    docker compose run --rm gemini
    ```
 
-4. Inside the container, authenticate and use the Gemini CLI:
+4. Use the Gemini CLI inside the container:
    ```bash
    gemini
    ```
-
-The container will automatically stop and be removed when you exit the shell.
-
-## Project Structure
-
-```
-.
-├── gemini/
-│   ├── Dockerfile
-│   └── docker-compose.yml
-└── README.md
-```

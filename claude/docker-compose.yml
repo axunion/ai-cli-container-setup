@@ -1,0 +1,14 @@
+services:
+  claude:
+    build: .
+    image: local/claude-code:latest
+    container_name: claude-code
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    init: true
+    volumes:
+      - ./:/workspace
+      - ./.claude:/home/node/.claude
+    environment:
+      - CLAUDE_CONFIG_DIR=/home/node/.claude

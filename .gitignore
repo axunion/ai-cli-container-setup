@@ -1,0 +1,7 @@
+*.log
+*.swp
+*.pem
+node_modules/
+.env
+.cache
+.DS_Store
