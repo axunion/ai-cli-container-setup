@@ -4,8 +4,9 @@ services:
     image: local/gemini-cli:latest
     container_name: gemini-cli
     working_dir: /workspace
+    stdin_open: true
+    tty: true
+    init: true
     volumes:
       - ./:/workspace
       - ./.gemini:/home/node/.gemini
-    stdin_open: true
-    tty: true
